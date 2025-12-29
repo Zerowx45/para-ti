@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un pedacito de mi corazón para ti</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0a1a2f;
+    color: white;
+}
+
+/* Personajes */
+.hero {
+    position: fixed;
+    top: 10px;
+    width: 80px;
+    animation: flotar 3s infinite;
+    z-index: 10;
+}
+.batman { left: 10px; }
+.spiderman { right: 10px; }
+
+@keyframes flotar {
+    50% { transform: translateY(-10px); }
+}
+
+/* Secciones */
+.section {
+    min-height: 100vh;
+    padding: 120px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 42px;
+    color: #7b112c;
+}
+
+.mensaje {
+    font-size: 18px;
+    color: #e0e0e0;
+    margin: 30px 0;
+}
+
+.frase-amor {
+    font-size: 22px;
+    font-weight: bold;
+    color: #7b112c;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+    50% { transform: scale(1.05); }
+}
+
+/* Botón */
+.boton-container {
+    margin-top: 40px;
+}
+
+.boton-teamo {
+    background-color: #7b112c;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.boton-teamo:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(123,17,44,0.8);
+}
+
+/* Galería inicio */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.galeria img {
+    width: 80%;
+    border-radius: 15px;
+    margin: auto;
+}
+
+/* Sección amor */
+#amor {
+    background-color: #071526;
+    position: relative;
+    overflow: hidden;
+}
+
+.titulo-amor {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #7b112c;
+}
+
+/* Imágenes amor */
+.imagenes-amor {
+    position: relative;
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.imagenes-amor img {
+    width: 200px;
+    border-radius: 15px;
+}
+
+/* Corazones */
+.corazon {
+    position: absolute;
+    font-size: 30px;
+    color: #7b112c;
+    animation: subir-corazon 4s ease-out forwards;
+}
+
+@keyframes subir-corazon {
+    from {
+        transform: translateY(40px);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-120px);
+        opacity: 0;
+    }
+}
+
+/* Audio */
+.audio-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+audio {
+    filter: invert(1) hue-rotate(180deg);
+    width: 280px;
+}
+</style>
+</head>
+
+<body>
+
+<img src="batman-removebg-preview.png" class="hero batman">
+<img src="spiderman.png" class="hero spiderman">
+
+<!-- SECCIÓN INICIO -->
+<section class="section" id="inicio">
+    <h1>Para ti mi amorcito hemocha</h1>
+
+    <p class="mensaje">
+        Este es un regalo para decirte que eres lo mejor que me ah pasado en la vida y la razón por la cual estoy feliz
+        te amo y nunca dejare de hacerlo
+    </p>
+
+    <p class="frase-amor">
+       Eres mi persona favorita mi amor te quiero mucho.
+    </p>
+
+    <div class="boton-container">
+        <a href="#amor" class="boton-teamo" onclick="crearCorazones()">Te amo</a>
+    </div>
+
+    <div class="galeria">
+        <img src="Blanquita.jpeg">
+        <img src="Blanquita2.jpeg">
+        <img src="Blanquita3.jpeg">
+    </div>
+
+    <div class="audio-container">
+        <audio controls autoplay loop>
+            <source src="Cuco - ICNBYH (Official Audio) (1).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+</section>
+
+<section class="section" id="amor">
+    <h2 class="titulo-amor">❤️ ¡ERES EL AMOR DE MI VIDA MI AMOR! ❤️</h2>
+
+    <div class="imagenes-amor">
+        <img src="Biz.jpeg" >
+        <img src="Bmedio.jpeg" height="300">
+        <img src="Bder.jpeg" height="200">
+    </div>
+</section>
+
+<script>
+function crearCorazones() {
+    const contenedor = document.querySelector(".imagenes-amor");
+
+    for (let i = 0; i < 25; i++) {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤️";
+
+        corazon.style.left = Math.random() * 100 + "%";
+        corazon.style.top = Math.random() * 60 + "px";
+        corazon.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+        contenedor.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 4000);
+    }
+}
+</script>
+</body>
+</html>
